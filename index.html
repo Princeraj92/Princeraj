@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Prince Raj Portfolio</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<!-- AOS Animation -->
+<link href="https://unpkg.com/aos@2.3.4/dist/aos.css" rel="stylesheet">
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+scroll-behavior:smooth;
+}
+
+body{
+background:#0f172a;
+color:#fff;
+}
+
+/* Navbar */
+nav{
+position:fixed;
+width:100%;
+background:#020617;
+padding:15px;
+text-align:center;
+z-index:1000;
+}
+
+nav a{
+color:#fff;
+margin:0 15px;
+text-decoration:none;
+}
+
+nav a:hover{
+color:#38bdf8;
+}
+
+/* Hero */
+.hero{
+height:100vh;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+background:linear-gradient(135deg,#2563eb,#7c3aed);
+text-align:center;
+}
+
+.hero h1{
+font-size:3rem;
+}
+
+.typing{
+color:#ffd700;
+font-weight:bold;
+}
+
+/* Section */
+section{
+padding:80px 20px;
+}
+
+.container{
+max-width:1100px;
+margin:auto;
+}
+
+/* Glass Card */
+.card{
+background:rgba(255,255,255,0.05);
+backdrop-filter:blur(10px);
+padding:20px;
+border-radius:15px;
+margin:10px 0;
+transition:0.3s;
+}
+
+.card:hover{
+transform:translateY(-10px);
+}
+
+/* Skills */
+.bar{
+background:#1e293b;
+border-radius:5px;
+overflow:hidden;
+}
+
+.bar div{
+height:10px;
+background:#38bdf8;
+}
+
+/* Projects */
+.projects{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+gap:20px;
+}
+
+.project-card{
+background:#1e293b;
+padding:20px;
+border-radius:10px;
+transition:0.3s;
+}
+
+.project-card:hover{
+transform:scale(1.05);
+}
+
+/* Button */
+.btn{
+padding:10px 20px;
+background:#38bdf8;
+color:black;
+border:none;
+border-radius:5px;
+cursor:pointer;
+}
+
+/* Footer */
+footer{
+text-align:center;
+padding:20px;
+background:#020617;
+}
+</style>
+</head>
+
+<body>
+
+<!-- Navbar -->
+<nav>
+<a href="#home">Home</a>
+<a href="#about">About</a>
+<a href="#skills">Skills</a>
+<a href="#projects">Projects</a>
+<a href="#contact">Contact</a>
+</nav>
+
+<!-- Hero -->
+<section class="hero" id="home">
+<h1>Hi, I'm Prince Raj 👋</h1>
+<p class="typing"></p>
+</section>
+
+<!-- About -->
+<section id="about">
+<div class="container" data-aos="fade-up">
+<h2>About Me</h2>
+<div class="card">
+<p>I am a Full Stack Developer passionate about building real-world applications.</p>
+</div>
+</div>
+</section>
+
+<!-- Skills -->
+<section id="skills">
+<div class="container" data-aos="fade-up">
+<h2>Skills</h2>
+
+<p>HTML</p>
+<div class="bar"><div style="width:90%"></div></div>
+
+<p>CSS</p>
+<div class="bar"><div style="width:85%"></div></div>
+
+<p>JavaScript</p>
+<div class="bar"><div style="width:80%"></div></div>
+
+</div>
+</section>
+
+<!-- Projects -->
+<section id="projects">
+<div class="container">
+<h2 data-aos="fade-up">Projects</h2>
+
+<div class="projects">
+
+<div class="project-card" data-aos="zoom-in">
+<h3>Portfolio</h3>
+<p>Personal portfolio website</p>
+</div>
+
+<div class="project-card" data-aos="zoom-in">
+<h3>Todo App</h3>
+<p>Task manager with CRUD</p>
+</div>
+
+<div class="project-card" data-aos="zoom-in">
+<h3>Blog App</h3>
+<p>Full stack blog project</p>
+</div>
+
+</div>
+</div>
+</section>
+
+<!-- Contact -->
+<section id="contact">
+<div class="container" data-aos="fade-up">
+<h2>Contact Me</h2>
+
+<div class="card">
+<form action="https://formspree.io/f/mayvlqkk" method="POST">
+<input type="text" name="name" placeholder="Your Name" required><br><br>
+<input type="email" name="email" placeholder="Your Email" required><br><br>
+<textarea name="message" placeholder="Message"></textarea><br><br>
+<button class="btn">Send</button>
+</form>
+</div>
+
+</div>
+</section>
+
+<footer>
+<p>© 2026 Prince Raj</p>
+</footer>
+
+<!-- JS -->
+<script src="https://unpkg.com/aos@2.3.4/dist/aos.js"></script>
+
+<script>
+AOS.init();
+
+// Typing animation
+const text = ["Full Stack Developer", "MERN Stack Learner", "Future Software Engineer"];
+let i=0, j=0, currentText="", isDeleting=false;
+
+function type(){
+currentText = text[i];
+document.querySelector(".typing").textContent = currentText.substring(0,j);
+
+if(!isDeleting && j<currentText.length){
+j++;
+setTimeout(type,100);
+}
+else if(isDeleting && j>0){
+j--;
+setTimeout(type,50);
+}
+else{
+isDeleting = !isDeleting;
+if(!isDeleting) i=(i+1)%text.length;
+setTimeout(type,1000);
+}
+}
+
+type();
+</script>
+
+</body>
+</html>
